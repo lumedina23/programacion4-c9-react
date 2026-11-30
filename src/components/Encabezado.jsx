@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Container, Nav, Navbar } from 'react-bootstrap'
 import { Link, NavLink } from 'react-router-dom'
 import PanelAyuda from './PanelAyuda.jsx'
-import logo from '../../assets/img/hombrelogo.png'
+import logo from '../assets/img/hombrelogo.png'
 
 // Estilo tipo píldora (basado en un diseño de Uiverse.io, pasado a Bootstrap)
 const PILDORA = 'd-flex gap-1 p-1 rounded-pill bg-white bg-opacity-25 border border-white border-opacity-50 shadow-sm'

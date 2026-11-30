@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Accordion, Button, Col, Form, InputGroup, Offcanvas, Row } from 'react-bootstrap'
-import mascota from '../../assets/img/hombrelogo.png'
-import { normalizar } from '../../utils/formato.js'
+import mascota from '../assets/img/hombrelogo.png'
+import { normalizar } from '../utils/formato.js'
 
 // icono y color: el círculo de color de cada pregunta, igual que en las tarjetas de categorías
 const PREGUNTAS = [

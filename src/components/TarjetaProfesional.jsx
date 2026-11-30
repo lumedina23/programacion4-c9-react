@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Badge, Button, Card } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import { CATEGORIAS } from '../../data/categorias.js'
-import { formatearPrecio, iniciales } from '../../utils/formato.js'
-import { marcarGuardado, obtenerGuardados } from '../../utils/sesion.js'
+import { CATEGORIAS } from '../data/categorias.js'
+import { formatearPrecio, iniciales } from '../utils/formato.js'
+import { marcarGuardado, obtenerGuardados } from '../utils/sesion.js'
 
 function TarjetaProfesional({ profesional }) {
   const { id, nombre, oficio, categoria, rating, resenas, distancia, precio, disponible } = profesional

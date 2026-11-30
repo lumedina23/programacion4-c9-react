@@ -1,7 +1,7 @@
 import { Badge, Button, Col, Container, Form, Row, Stack } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import ConSombra from '../components/common/ConSombra.jsx'
-import TituloPagina from '../components/common/TituloPagina.jsx'
+import ConSombra from '../components/ConSombra.jsx'
+import TituloPagina from '../components/TituloPagina.jsx'
 import { PROFESIONALES } from '../data/profesionales.js'
 import { formatearPrecio, iniciales } from '../utils/formato.js'
 

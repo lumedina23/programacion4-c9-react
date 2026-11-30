@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import FondoHerramientas from './components/common/FondoHerramientas.jsx'
-import Encabezado from './components/layout/Encabezado.jsx'
-import PiePagina from './components/layout/PiePagina.jsx'
-import Rutas from './components/Rutas/Rutas.jsx'
+import FondoHerramientas from './components/FondoHerramientas.jsx'
+import Encabezado from './components/Encabezado.jsx'
+import PiePagina from './components/PiePagina.jsx'
+import Rutas from './components/routes/Rutas.jsx'
 import { borrarSesion, guardarSesion, obtenerSesion } from './utils/sesion.js'
 import { normalizar } from './utils/formato.js'
 
