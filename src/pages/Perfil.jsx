@@ -1,6 +1,6 @@
 import { Badge, Button, Col, Container, Form, Row } from 'react-bootstrap'
-import ConSombra from '../components/common/ConSombra.jsx'
-import TituloPagina from '../components/common/TituloPagina.jsx'
+import ConSombra from '../components/ConSombra.jsx'
+import TituloPagina from '../components/TituloPagina.jsx'
 import { iniciales } from '../utils/formato.js'
 
 // Bloque 4 - Perfil del usuario logueado

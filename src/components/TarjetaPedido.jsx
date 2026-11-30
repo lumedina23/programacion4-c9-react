@@ -1,6 +1,6 @@
 import { Badge, Stack } from 'react-bootstrap'
 import ConSombra from './ConSombra.jsx'
-import { formatearFecha } from '../../utils/formato.js'
+import { formatearFecha } from '../utils/formato.js'
 
 // Mismos estados que en el TP1, cada uno con su color e ícono
 const ESTADOS = {

@@ -1,5 +1,5 @@
 import { Button, Card } from 'react-bootstrap'
-import mascota from '../../assets/img/hombrelogo.png'
+import mascota from '../assets/img/hombrelogo.png'
 
 // El muñequito del logo con un globito de diálogo, para la portada
 function MascotaOfiGO({ alContestar }) {

@@ -1,10 +1,10 @@
 import { useEffect,useState } from 'react'
 import { Alert, Button, Col, Container, Form, Modal, Row } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import BotonOfiGO from '../components/common/BotonOfiGO.jsx'
-import ConSombra from '../components/common/ConSombra.jsx'
-import TarjetaPedido from '../components/common/TarjetaPedido.jsx'
-import TituloPagina from '../components/common/TituloPagina.jsx'
+import BotonOfiGO from '../components/BotonOfiGO.jsx'
+import ConSombra from '../components/ConSombra.jsx'
+import TarjetaPedido from '../components/TarjetaPedido.jsx'
+import TituloPagina from '../components/TituloPagina.jsx'
 import { actualizarPedido, escucharPedidos, obtenerPedidos } from '../utils/sesion.js'
 
 // Bloque 4 - Pedidos del cliente

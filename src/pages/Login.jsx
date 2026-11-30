@@ -1,5 +1,5 @@
 import { Container } from 'react-bootstrap'
-import TituloPagina from '../components/common/TituloPagina.jsx'
+import TituloPagina from '../components/TituloPagina.jsx'
 
 // Bloque 2 - Login y registro (cliente / trabajador)
 // Migrar desde: login.html (repo del TP1)

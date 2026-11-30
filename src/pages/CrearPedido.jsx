@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { Alert, Badge, Button, Card, Col, Container, Form, Row, Spinner } from 'react-bootstrap'
 import { Link, useSearchParams } from 'react-router-dom'
 import Swal from 'sweetalert2'
-import ConSombra from '../components/common/ConSombra.jsx'
-import TituloPagina from '../components/common/TituloPagina.jsx'
+import ConSombra from '../components/ConSombra.jsx'
+import TituloPagina from '../components/TituloPagina.jsx'
 import { PROFESIONALES } from '../data/profesionales.js'
-import { obtenerFeriados } from '../services/feriados.js'
 import { iniciales } from '../utils/formato.js'
 import { guardarPedido } from '../utils/sesion.js'
 
-// Bloque 3 - Formulario para pedir un servicio
-// Migrado desde: crearpedido.html (repo del TP1)
-// Solo clases de Bootstrap y Bootstrap Icons, nada de CSS propio.
+const API_URL = import.meta.env.VITE_API_URL
 
 const MAX_DESCRIPCION = 200
 
@@ -82,6 +80,43 @@ function AvisoFeriado({ cargando, error, feriado }) {
   )
 }
 
+// Fecha de hoy como "2026-11-27", para comparar con las fechas que manda la API
+function fechaDeHoy() {
+  const hoy = new Date()
+  const mes = String(hoy.getMonth() + 1).padStart(2, '0')
+  const dia = String(hoy.getDate()).padStart(2, '0')
+  return `${hoy.getFullYear()}-${mes}-${dia}`
+}
+
+// Muestra los próximos 3 feriados que trajo la API, para tenerlos en cuenta al elegir la fecha
+function ProximosFeriados({ feriados }) {
+  const hoy = fechaDeHoy()
+  const proximos = feriados.filter((feriado) => feriado.fecha >= hoy).slice(0, 3)
+
+  if (proximos.length === 0) {
+    return null
+  }
+
+  return (
+    <div className="mt-2">
+      <p className="small fw-bold text-secondary mb-1">
+        <i className="bi bi-calendar-event me-1"></i>Próximos feriados
+      </p>
+      <ul className="list-unstyled small mb-0">
+        {proximos.map((feriado) => {
+          const [, mes, dia] = feriado.fecha.split('-')
+          return (
+            <li key={feriado.fecha + feriado.nombre} className="d-flex align-items-center gap-2 mb-1">
+              <Badge bg="primary-subtle" text="primary-emphasis" className="fw-bold">{dia}/{mes}</Badge>
+              <span>{feriado.nombre}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
 // Se muestra en lugar del formulario cuando el pedido ya se guardó
 function PedidoEnviado({ profesional, alHacerOtro }) {
   return (
@@ -127,12 +162,25 @@ function CrearPedido({ usuario }) {
   useEffect(() => {
     let ignorar = false
 
-    obtenerFeriados(anio)
-      .then((lista) => {
-        if (!ignorar) setConsultaFeriados({ anio, feriados: lista, error: false })
+    // La API devuelve los feriados del año: [{ fecha: '2026-10-12', tipo: 'trasladable', nombre: '...' }, ...]
+    axios
+      .get(`${API_URL}/${anio}`)
+      .then((respuesta) => {
+        if (!ignorar) setConsultaFeriados({ anio, feriados: respuesta.data, error: false })
       })
       .catch(() => {
-        if (!ignorar) setConsultaFeriados({ anio, feriados: [], error: true })
+        if (ignorar) return
+        setConsultaFeriados({ anio, feriados: [], error: true })
+
+        // Si la API falla, SweetAlert avisa al usuario. El pedido se puede enviar igual.
+        Swal.fire({
+          icon: 'error',
+          title: 'No pudimos consultar los feriados',
+          text: 'Podés enviar el pedido igual, pero no vamos a poder avisarte si la fecha elegida es feriado.',
+          confirmButtonText: 'Entendido',
+          buttonsStyling: false,
+          customClass: { confirmButton: 'btn btn-primary rounded-pill px-4' },
+        })
       })
 
     return () => {
@@ -299,6 +347,9 @@ function CrearPedido({ usuario }) {
                     />
                     <Form.Control.Feedback type="invalid">{errores.fechaSolicitada}</Form.Control.Feedback>
                     <AvisoFeriado cargando={cargandoFeriados} error={consultaFeriados.error} feriado={feriadoElegido} />
+                    {!cargandoFeriados && !consultaFeriados.error && (
+                      <ProximosFeriados feriados={consultaFeriados.feriados} />
+                    )}
                   </Form.Group>
 
                   <Form.Group className="mb-4" controlId="descripcion">
